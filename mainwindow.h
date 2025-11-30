@@ -1,6 +1,8 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
+#include "inifile.h"
+
 #include <QMainWindow>
 
 QT_BEGIN_NAMESPACE

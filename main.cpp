@@ -1,22 +1,20 @@
+#include "inifile.h"
 #include "mainwindow.h"
 
 #include <QApplication>
 #include <QLocale>
 #include <QTranslator>
+#include <QSettings>
+
+IniFile ini("veneer_sorting.ini");
 
 int main(int argc, char *argv[])
 {
     QApplication a(argc, argv);
-
     QTranslator translator;
-    const QStringList uiLanguages = QLocale::system().uiLanguages();
-    for (const QString &locale : uiLanguages) {
-        const QString baseName = "veneer_sorting_" + QLocale(locale).name();
-        if (translator.load(":/i18n/" + baseName)) {
-            a.installTranslator(&translator);
-            break;
-        }
-    }
+
+    translator.load(":/i18n/" + a.applicationName() + "_" + ini.getLocale());
+    a.installTranslator(&translator);
     MainWindow w;
     w.show();
     return a.exec();

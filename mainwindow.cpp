@@ -2,10 +2,13 @@
 #include "ui_mainwindow.h"
 #include "settingswindow.h"
 
+#include <QApplication>
+
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
 {
+    QString str = QApplication::applicationName();
     ui->setupUi(this);
 }
 
