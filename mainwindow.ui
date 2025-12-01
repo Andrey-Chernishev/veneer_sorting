@@ -14,7 +14,7 @@
    <string>Veneer sorting</string>
   </property>
   <widget class="QWidget" name="centralwidget">
-   <widget class="QPushButton" name="pushButton">
+   <widget class="QPushButton" name="pushButtonSettings">
     <property name="geometry">
      <rect>
       <x>690</x>

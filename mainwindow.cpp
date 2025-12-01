@@ -17,9 +17,10 @@ MainWindow::~MainWindow()
     delete ui;
 }
 
-void MainWindow::on_pushButton_clicked()
+void MainWindow::on_pushButtonSettings_clicked()
 {
     SettingsWindow sw;
     sw.setModal(true);
+    sw.ui->
     sw.exec();
 }

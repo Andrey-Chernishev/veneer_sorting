@@ -18,7 +18,7 @@ public:
     ~MainWindow();
 
 private slots:
-    void on_pushButton_clicked();
+    void on_pushButtonSettings_clicked();
 
 private:
     Ui::MainWindow *ui;

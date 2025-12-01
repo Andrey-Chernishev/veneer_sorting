@@ -2,7 +2,7 @@
 #include "mainwindow.h"
 
 #include <QApplication>
-#include <QLocale>
+//#include <QLocale>
 #include <QTranslator>
 #include <QSettings>
 
@@ -13,7 +13,7 @@ int main(int argc, char *argv[])
     QApplication a(argc, argv);
     QTranslator translator;
 
-    translator.load(":/i18n/" + a.applicationName() + "_" + ini.getLocale());
+    translator.load(":/i18n/" + a.applicationName() + "_" + ini.getLanguage());
     a.installTranslator(&translator);
     MainWindow w;
     w.show();

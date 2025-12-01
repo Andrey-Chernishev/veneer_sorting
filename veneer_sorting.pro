@@ -34,4 +34,5 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target
 
 DISTFILES += \
+    ../build-veneer_sorting-Desktop-Debug/veneer_sorting.ini \
     veneer_sorting.ini
