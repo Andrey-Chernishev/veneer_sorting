@@ -1,8 +1,5 @@
 #include <QApplication>
-#include <QTranslator>
 #include "mainwindow.h"
-
-QTranslator translator;
 
 int main(int argc, char *argv[])
 {

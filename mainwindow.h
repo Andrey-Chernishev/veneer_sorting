@@ -2,7 +2,7 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
-#include <QTranslator>
+#include "language.h"
 #include "inifile.h"
 
 QT_BEGIN_NAMESPACE
@@ -16,14 +16,13 @@ class MainWindow : public QMainWindow
 public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
-    void changeLanguage(const QString& filename);
 
 private slots:
     void on_pushButtonSettings_clicked();
 
 private:
     Ui::MainWindow *ui;
-    QTranslator translator;
+    Language language;
     IniFile iniFile;
 
 protected:

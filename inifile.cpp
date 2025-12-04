@@ -70,14 +70,25 @@ void IniFile::setTop(int newTop)
     Top = newTop;
 }
 
-IniFile::IniFile(const QString &fileName)
+const QString &IniFile::getIniFileName() const
 {
-    loadFromFile(fileName);
+    return IniFileName;
 }
 
-void IniFile::loadFromFile(const QString &fileName)
+void IniFile::setIniFileName(const QString &newIniFileName)
 {
-    QSettings settings(fileName, QSettings::IniFormat);
+    IniFileName = newIniFileName;
+}
+
+IniFile::IniFile(const QString &fileName)
+{
+    IniFileName = fileName;
+    load();
+}
+
+void IniFile::load()
+{
+    QSettings settings(IniFileName, QSettings::IniFormat);
     Language = settings.value("Language", "en_US").toString();
     Framerate = settings.value("Framerate", 30).toFloat();
     Exposure = settings.value("Exposure", 33).toFloat();
@@ -85,4 +96,17 @@ void IniFile::loadFromFile(const QString &fileName)
     Height = settings.value("Height", 480).toInt();
     Left = settings.value("Left", 0).toInt();
     Top = settings.value("Top", 0).toInt();
+}
+
+void IniFile::save()
+{
+    QSettings settings(IniFileName, QSettings::IniFormat);
+    settings.setValue("Language", Language);
+    settings.setValue("Framerate", Framerate);
+    settings.setValue("Exposure", Exposure);
+    settings.setValue("Width", Width);
+    settings.setValue("Height", Height);
+    settings.setValue("Left", Left);
+    settings.setValue("Top", Top);
+    settings.sync();
 }

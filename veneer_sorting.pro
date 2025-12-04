@@ -10,12 +10,14 @@ CONFIG += c++11
 
 SOURCES += \
     inifile.cpp \
+    language.cpp \
     main.cpp \
     mainwindow.cpp \
     settingswindow.cpp
 
 HEADERS += \
     inifile.h \
+    language.h \
     mainwindow.h \
     settingswindow.h
 

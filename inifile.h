@@ -5,6 +5,7 @@
 
 class IniFile
 {
+    QString IniFileName;
     QString Language;
     float Framerate;
     float Exposure;
@@ -14,7 +15,8 @@ class IniFile
     int Top;
 public:
     IniFile(const QString &fileName);
-    void loadFromFile(const QString &fileName);
+    void load();
+    void save();
     const QString &getLanguage() const;
     void setLanguage(const QString &newLanguage);
     float getFramerate() const;
@@ -29,6 +31,8 @@ public:
     void setLeft(int newLeft);
     int getTop() const;
     void setTop(int newTop);
+    const QString &getIniFileName() const;
+    void setIniFileName(const QString &newIniFileName);
 };
 
 #endif // INIFILE_H

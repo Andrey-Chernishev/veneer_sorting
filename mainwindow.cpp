@@ -2,17 +2,13 @@
 #include "ui_mainwindow.h"
 #include "settingswindow.h"
 
-#include <QApplication>
-
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
     , iniFile(qAppName()+".ini")
 {
-    QString str = QApplication::applicationName();
     ui->setupUi(this);
-    if (translator.load(":/i18n/"+qAppName()+"_"+iniFile.getLanguage()))
-        qApp->installTranslator(&translator);
+    language.loadLanguage(iniFile.getLanguage());
 }
 
 MainWindow::~MainWindow()
@@ -32,11 +28,4 @@ void MainWindow::on_pushButtonSettings_clicked()
     SettingsWindow sw(iniFile);
     sw.setModal(true);
     sw.exec();
-}
-
-void MainWindow::changeLanguage(const QString &Language)
-{
-    qApp->removeTranslator(&translator);
-    if (translator.load(":/i18n/"+qAppName()+"_"+Language))
-        qApp->installTranslator(&translator);
 }

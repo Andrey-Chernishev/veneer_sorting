@@ -20,8 +20,3 @@ SettingsWindow::~SettingsWindow()
 {
     delete ui;
 }
-
-void SettingsWindow::on_comboBoxLang_currentIndexChanged(const QString &arg1)
-{
-
-}

@@ -17,7 +17,6 @@ public:
     ~SettingsWindow();
 
 private slots:
-    void on_comboBoxLang_currentIndexChanged(const QString &arg1);
 
 private:
     Ui::SettingsWindow *ui;
