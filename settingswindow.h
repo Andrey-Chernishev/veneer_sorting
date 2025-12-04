@@ -2,6 +2,7 @@
 #define SETTINGSWINDOW_H
 
 #include <QDialog>
+#include "inifile.h"
 
 namespace Ui {
 class SettingsWindow;
@@ -12,7 +13,7 @@ class SettingsWindow : public QDialog
     Q_OBJECT
 
 public:
-    explicit SettingsWindow(QWidget *parent = nullptr);
+    explicit SettingsWindow(IniFile &iniFile, QWidget *parent = nullptr);
     ~SettingsWindow();
 
 private slots:

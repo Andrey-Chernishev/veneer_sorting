@@ -29,14 +29,14 @@ void MainWindow::changeEvent(QEvent *event)
 
 void MainWindow::on_pushButtonSettings_clicked()
 {
-    SettingsWindow sw;
+    SettingsWindow sw(iniFile);
     sw.setModal(true);
     sw.exec();
 }
 
-void MainWindow::switchTranslator(const QString &Language)
+void MainWindow::changeLanguage(const QString &Language)
 {
-//    qApp->removeTranslator(&translator);
-//    if(translator.load(":/i18n/" + qApp->applicationName() + "_" + Language))
-//        qApp->installTranslator(&translator);
+    qApp->removeTranslator(&translator);
+    if (translator.load(":/i18n/"+qAppName()+"_"+Language))
+        qApp->installTranslator(&translator);
 }

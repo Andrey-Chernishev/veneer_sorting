@@ -16,7 +16,7 @@ class MainWindow : public QMainWindow
 public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
-    void switchTranslator(const QString& filename);
+    void changeLanguage(const QString& filename);
 
 private slots:
     void on_pushButtonSettings_clicked();
