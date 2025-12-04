@@ -3,7 +3,7 @@
 
 #include <QSettings>
 
-class IniFile : public QSettings
+class IniFile
 {
     QString Language;
     float Framerate;
@@ -13,9 +13,8 @@ class IniFile : public QSettings
     int Left;
     int Top;
 public:
-    explicit IniFile(const QString &fileName, QObject *parent = nullptr);
-    const QString &getLocale() const;
-    void setLocale(const QString &newLocale);
+    IniFile(const QString &fileName);
+    void loadFromFile(const QString &fileName);
     const QString &getLanguage() const;
     void setLanguage(const QString &newLanguage);
     float getFramerate() const;
