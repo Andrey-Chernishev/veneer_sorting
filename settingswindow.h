@@ -3,6 +3,7 @@
 
 #include <QDialog>
 #include "inifile.h"
+#include "language.h"
 
 namespace Ui {
 class SettingsWindow;
@@ -13,13 +14,18 @@ class SettingsWindow : public QDialog
     Q_OBJECT
 
 public:
-    explicit SettingsWindow(IniFile &iniFile, QWidget *parent = nullptr);
+    explicit SettingsWindow(IniFile &iniFile, Language &language, QWidget *parent = nullptr);
     ~SettingsWindow();
 
 private slots:
+    void on_comboBoxLanguage_currentIndexChanged(const QString &arg1);
+
+protected:
+    void changeEvent(QEvent *event) override;
 
 private:
     Ui::SettingsWindow *ui;
+    Language &language;
 };
 
 #endif // SETTINGSWINDOW_H

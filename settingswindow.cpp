@@ -1,9 +1,10 @@
 #include "settingswindow.h"
 #include "ui_settingswindow.h"
 
-SettingsWindow::SettingsWindow(IniFile &iniFile, QWidget *parent) :
+SettingsWindow::SettingsWindow(IniFile &iniFile, Language &language, QWidget *parent) :
     QDialog(parent),
-    ui(new Ui::SettingsWindow)
+    ui(new Ui::SettingsWindow),
+    language(language)
 {
     ui->setupUi(this);
     int languageIndex = ui->comboBoxLanguage->findText(iniFile.getLanguage());
@@ -20,3 +21,16 @@ SettingsWindow::~SettingsWindow()
 {
     delete ui;
 }
+
+void SettingsWindow::changeEvent(QEvent *event)
+{
+    if (event->type() == QEvent::LanguageChange) {
+        ui->retranslateUi(this);
+    }
+}
+
+void SettingsWindow::on_comboBoxLanguage_currentIndexChanged(const QString &arg1)
+{
+    language.change(arg1);
+}
+

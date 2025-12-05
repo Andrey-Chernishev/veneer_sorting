@@ -9,7 +9,7 @@ class Language
     QTranslator translator;
 public:
     Language();
-    void loadLanguage(QString language);
+    void change(const QString &language);
 };
 
 #endif // LANGUAGE_H

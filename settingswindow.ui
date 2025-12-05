@@ -69,7 +69,27 @@
           </item>
           <item>
            <property name="text">
+            <string>be_BY</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>ja_JP</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>pt_PT</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
             <string>ru_RU</string>
+           </property>
+          </item>
+          <item>
+           <property name="text">
+            <string>zh_CN</string>
            </property>
           </item>
          </widget>

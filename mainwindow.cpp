@@ -2,13 +2,13 @@
 #include "ui_mainwindow.h"
 #include "settingswindow.h"
 
-MainWindow::MainWindow(QWidget *parent)
-    : QMainWindow(parent)
-    , ui(new Ui::MainWindow)
-    , iniFile(qAppName()+".ini")
+MainWindow::MainWindow(QWidget *parent) :
+    QMainWindow(parent),
+    ui(new Ui::MainWindow),
+    iniFile(qAppName()+".ini")
 {
     ui->setupUi(this);
-    language.loadLanguage(iniFile.getLanguage());
+    language.change(iniFile.getLanguage());
 }
 
 MainWindow::~MainWindow()
@@ -25,7 +25,7 @@ void MainWindow::changeEvent(QEvent *event)
 
 void MainWindow::on_pushButtonSettings_clicked()
 {
-    SettingsWindow sw(iniFile);
+    SettingsWindow sw(iniFile, language);
     sw.setModal(true);
     sw.exec();
 }
