@@ -26,11 +26,11 @@ FORMS += \
     settingswindow.ui
 
 TRANSLATIONS += \
-    veneer_sorting_ru_RU.ts \
-    veneer_sorting_be_BY.ts \
-    veneer_sorting_zh_CN.ts \
-    veneer_sorting_ja_JP.ts \
-    veneer_sorting_pt_PT.ts
+    Lang/veneer_sorting_ru_RU.ts \
+    Lang/veneer_sorting_be_BY.ts \
+    Lang/veneer_sorting_zh_CN.ts \
+    Lang/veneer_sorting_ja_JP.ts \
+    Lang/veneer_sorting_pt_PT.ts
 
 CONFIG += lrelease
 CONFIG += embed_translations
@@ -42,5 +42,11 @@ else: unix:!android: target.path = /opt/$${TARGET}/bin
 
 DISTFILES += \
     ../build-veneer_sorting-Desktop-Debug/veneer_sorting.ini \
+    Lang/veneer_sorting_be_BY.ts \
+    Lang/veneer_sorting_en_US.ts \
+    Lang/veneer_sorting_ja_JP.ts \
+    Lang/veneer_sorting_pt_PT.ts \
+    Lang/veneer_sorting_ru_RU.ts \
+    Lang/veneer_sorting_zh_CN.ts \
     veneer_sorting.ini \
     veneer_sorting_be_BY.ts

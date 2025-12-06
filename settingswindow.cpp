@@ -4,6 +4,7 @@
 SettingsWindow::SettingsWindow(IniFile &iniFile, Language &language, QWidget *parent) :
     QDialog(parent),
     ui(new Ui::SettingsWindow),
+    iniFile(iniFile),
     language(language)
 {
     ui->setupUi(this);
@@ -32,5 +33,23 @@ void SettingsWindow::changeEvent(QEvent *event)
 void SettingsWindow::on_comboBoxLanguage_currentIndexChanged(const QString &arg1)
 {
     language.change(arg1);
+}
+
+
+void SettingsWindow::on_buttonBox_accepted()
+{
+    iniFile.setLanguage( ui->comboBoxLanguage->currentText() );
+    iniFile.setWidth(ui->spinWidth->value());
+    iniFile.setHeight(ui->spinHeight->value());
+    iniFile.setLeft(ui->spinLeft->value());
+    iniFile.setTop(ui->spinTop->value());
+    iniFile.setFramerate(ui->spinFramerate->value());
+    iniFile.setExposure(ui->spinExposure->value());
+    iniFile.save();
+}
+
+void SettingsWindow::on_SettingsWindow_rejected()
+{
+    language.change(iniFile.getLanguage());
 }
 

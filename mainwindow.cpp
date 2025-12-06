@@ -21,6 +21,7 @@ void MainWindow::changeEvent(QEvent *event)
     if (event->type() == QEvent::LanguageChange) {
         ui->retranslateUi(this);
     }
+    ui->pushButtonSettings->adjustSize();
 }
 
 void MainWindow::on_pushButtonSettings_clicked()

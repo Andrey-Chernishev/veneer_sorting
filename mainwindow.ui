@@ -17,11 +17,17 @@
    <widget class="QPushButton" name="pushButtonSettings">
     <property name="geometry">
      <rect>
-      <x>690</x>
+      <x>620</x>
       <y>20</y>
       <width>89</width>
       <height>25</height>
      </rect>
+    </property>
+    <property name="sizePolicy">
+     <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+      <horstretch>0</horstretch>
+      <verstretch>0</verstretch>
+     </sizepolicy>
     </property>
     <property name="text">
      <string>Settings</string>

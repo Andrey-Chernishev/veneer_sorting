@@ -20,11 +20,16 @@ public:
 private slots:
     void on_comboBoxLanguage_currentIndexChanged(const QString &arg1);
 
+    void on_buttonBox_accepted();
+
+    void on_SettingsWindow_rejected();
+
 protected:
     void changeEvent(QEvent *event) override;
 
 private:
     Ui::SettingsWindow *ui;
+    IniFile &iniFile;
     Language &language;
 };
 
