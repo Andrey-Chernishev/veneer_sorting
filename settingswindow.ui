@@ -204,6 +204,15 @@
    </item>
   </layout>
  </widget>
+ <tabstops>
+  <tabstop>comboBoxLanguage</tabstop>
+  <tabstop>spinFramerate</tabstop>
+  <tabstop>spinExposure</tabstop>
+  <tabstop>spinWidth</tabstop>
+  <tabstop>spinHeight</tabstop>
+  <tabstop>spinLeft</tabstop>
+  <tabstop>spinTop</tabstop>
+ </tabstops>
  <resources/>
  <connections>
   <connection>
