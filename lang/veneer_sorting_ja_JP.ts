@@ -6,14 +6,12 @@
     <message>
         <location filename="../mainwindow.ui" line="14"/>
         <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_mainwindow.h" line="61"/>
-        <location filename="../build/Desktop-MinSizeRel/veneer_sorting_autogen/include/ui_mainwindow.h" line="61"/>
         <source>Veneer sorting</source>
         <translation type="unfinished">単板の分別</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="33"/>
         <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_mainwindow.h" line="62"/>
-        <location filename="../build/Desktop-MinSizeRel/veneer_sorting_autogen/include/ui_mainwindow.h" line="62"/>
         <source>Settings</source>
         <translation type="unfinished">設定</translation>
     </message>
@@ -23,112 +21,96 @@
     <message>
         <location filename="../settingswindow.ui" line="14"/>
         <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="192"/>
-        <location filename="../build/Desktop-MinSizeRel/veneer_sorting_autogen/include/ui_settingswindow.h" line="192"/>
         <source>Settings</source>
         <translation type="unfinished">設定</translation>
     </message>
     <message>
         <location filename="../settingswindow.ui" line="59"/>
         <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="193"/>
-        <location filename="../build/Desktop-MinSizeRel/veneer_sorting_autogen/include/ui_settingswindow.h" line="193"/>
         <source>Language</source>
         <translation type="unfinished">言語</translation>
     </message>
     <message>
         <location filename="../settingswindow.ui" line="87"/>
         <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="198"/>
-        <location filename="../build/Desktop-MinSizeRel/veneer_sorting_autogen/include/ui_settingswindow.h" line="198"/>
         <source>ru_RU</source>
         <translation></translation>
     </message>
     <message>
         <location filename="../settingswindow.ui" line="67"/>
         <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="194"/>
-        <location filename="../build/Desktop-MinSizeRel/veneer_sorting_autogen/include/ui_settingswindow.h" line="194"/>
         <source>en_US</source>
         <translation></translation>
     </message>
     <message>
         <location filename="../settingswindow.ui" line="77"/>
         <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="196"/>
-        <location filename="../build/Desktop-MinSizeRel/veneer_sorting_autogen/include/ui_settingswindow.h" line="196"/>
         <source>ja_JP</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../settingswindow.ui" line="72"/>
         <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="195"/>
-        <location filename="../build/Desktop-MinSizeRel/veneer_sorting_autogen/include/ui_settingswindow.h" line="195"/>
         <source>be_BY</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../settingswindow.ui" line="82"/>
         <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="197"/>
-        <location filename="../build/Desktop-MinSizeRel/veneer_sorting_autogen/include/ui_settingswindow.h" line="197"/>
         <source>pt_PT</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../settingswindow.ui" line="92"/>
         <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="199"/>
-        <location filename="../build/Desktop-MinSizeRel/veneer_sorting_autogen/include/ui_settingswindow.h" line="199"/>
         <source>zh_CN</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../settingswindow.ui" line="100"/>
         <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="201"/>
-        <location filename="../build/Desktop-MinSizeRel/veneer_sorting_autogen/include/ui_settingswindow.h" line="201"/>
         <source>Framerate</source>
         <translation type="unfinished">フレームレート</translation>
     </message>
     <message>
         <location filename="../settingswindow.ui" line="107"/>
         <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="202"/>
-        <location filename="../build/Desktop-MinSizeRel/veneer_sorting_autogen/include/ui_settingswindow.h" line="202"/>
         <source>Exposure</source>
         <translation type="unfinished">露出</translation>
     </message>
     <message>
         <location filename="../settingswindow.ui" line="114"/>
         <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="203"/>
-        <location filename="../build/Desktop-MinSizeRel/veneer_sorting_autogen/include/ui_settingswindow.h" line="203"/>
         <source>Width</source>
         <translation type="unfinished">幅</translation>
     </message>
     <message>
         <location filename="../settingswindow.ui" line="121"/>
         <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="204"/>
-        <location filename="../build/Desktop-MinSizeRel/veneer_sorting_autogen/include/ui_settingswindow.h" line="204"/>
         <source>Height</source>
         <translation type="unfinished">高さ</translation>
     </message>
     <message>
         <location filename="../settingswindow.ui" line="128"/>
         <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="205"/>
-        <location filename="../build/Desktop-MinSizeRel/veneer_sorting_autogen/include/ui_settingswindow.h" line="205"/>
         <source>Left</source>
         <translation type="unfinished">左</translation>
     </message>
     <message>
         <location filename="../settingswindow.ui" line="135"/>
         <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="206"/>
-        <location filename="../build/Desktop-MinSizeRel/veneer_sorting_autogen/include/ui_settingswindow.h" line="206"/>
         <source>Top</source>
         <translation type="unfinished">トップ</translation>
     </message>
     <message>
         <location filename="../settingswindow.ui" line="173"/>
         <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="207"/>
-        <location filename="../build/Desktop-MinSizeRel/veneer_sorting_autogen/include/ui_settingswindow.h" line="207"/>
         <source> fps</source>
         <translation></translation>
     </message>
     <message>
         <location filename="../settingswindow.ui" line="183"/>
         <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="208"/>
-        <location filename="../build/Desktop-MinSizeRel/veneer_sorting_autogen/include/ui_settingswindow.h" line="208"/>
         <source> ms</source>
         <translation type="unfinished"></translation>
     </message>

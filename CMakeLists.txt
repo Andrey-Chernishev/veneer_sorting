@@ -1,5 +1,7 @@
 cmake_minimum_required(VERSION 3.5)
 
+# set(CMAKE_FIND_DEBUG_MODE TRUE)
+
 project(veneer_sorting VERSION 0.1 LANGUAGES CXX)
 
 set(CMAKE_AUTOUIC ON)
@@ -11,6 +13,10 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets LinguistTools)
 find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets LinguistTools)
+
+find_package(ids_peak REQUIRED)
+# find_package(ids_peak_ipl REQUIRED)
+# find_package(ids_peak_afl REQUIRED)
 
 set(TS_FILES
     lang/veneer_sorting_be_BY.ts
@@ -58,7 +64,12 @@ else()
     target_sources(veneer_sorting PUBLIC ${QM_FILES})
 endif()
 
-target_link_libraries(veneer_sorting PRIVATE Qt${QT_VERSION_MAJOR}::Widgets)
+target_include_directories(veneer_sorting PRIVATE ${ids_peak_INCLUDES})
+
+target_link_libraries(veneer_sorting PRIVATE
+    Qt${QT_VERSION_MAJOR}::Widgets
+    ids_peak
+)
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
 # If you are developing for iOS or macOS you should consider setting an

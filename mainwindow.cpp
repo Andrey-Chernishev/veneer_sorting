@@ -2,6 +2,9 @@
 #include "ui_mainwindow.h"
 #include "settingswindow.h"
 
+// #include <peak_afl/peak_afl.hpp>
+#include <peak/peak.hpp>
+
 MainWindow::MainWindow(QWidget *parent) :
     QMainWindow(parent),
     ui(new Ui::MainWindow),
@@ -9,6 +12,10 @@ MainWindow::MainWindow(QWidget *parent) :
 {
     ui->setupUi(this);
     language.change(iniFile.getLanguage());
+
+    // initialize IDS peak genericAPI library
+    // peak::Library::Initialize();
+    // peak::afl::library::Init();
 }
 
 MainWindow::~MainWindow()
