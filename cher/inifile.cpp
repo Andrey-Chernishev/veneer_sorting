@@ -1,4 +1,5 @@
 #include "inifile.h"
+#include <QSettings>
 
 const QString &IniFile::getLanguage() const
 {
@@ -80,22 +81,17 @@ void IniFile::setIniFileName(const QString &newIniFileName)
     IniFileName = newIniFileName;
 }
 
-IniFile::IniFile(const QString &fileName)
+void IniFile::load(const QString &fileName)
 {
     IniFileName = fileName;
-    load();
-}
-
-void IniFile::load()
-{
     QSettings settings(IniFileName, QSettings::IniFormat);
-    Language = settings.value("Language", "null").toString();
-    Framerate = settings.value("Framerate", -1).toFloat();
-    Exposure = settings.value("Exposure", -1).toFloat();
-    Width = settings.value("Width", -1).toInt();
-    Height = settings.value("Height", -1).toInt();
-    Left = settings.value("Left", -1).toInt();
-    Top = settings.value("Top", -1).toInt();
+    Language = settings.value("Language", "en_US").toString();
+    Framerate = settings.value("Framerate", 30).toFloat();
+    Exposure = settings.value("Exposure", 33).toFloat();
+    Width = settings.value("Width", 752).toInt();
+    Height = settings.value("Height", 480).toInt();
+    Left = settings.value("Left", 0).toInt();
+    Top = settings.value("Top", 0).toInt();
 }
 
 void IniFile::save()

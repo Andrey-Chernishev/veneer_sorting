@@ -1,21 +1,23 @@
 #include "settingswindow.h"
 #include "ui_settingswindow.h"
+#include "cher/global.h"
+#include <QDebug>
 
-SettingsWindow::SettingsWindow(IniFile &iniFile, Language &language, QWidget *parent) :
+SettingsWindow::SettingsWindow(Camera *camera, QWidget *parent) :
     QDialog(parent),
-    ui(new Ui::SettingsWindow),
-    iniFile(iniFile),
-    language(language)
+    ui(new Ui::SettingsWindow)
 {
     ui->setupUi(this);
-    int languageIndex = ui->comboBoxLanguage->findText(iniFile.getLanguage());
+    m_camera = camera;
+    m_camera->setGraphicsView(ui->graphicsView);
+    int languageIndex = ui->comboBoxLanguage->findText(Global::ini.getLanguage());
     ui->comboBoxLanguage->setCurrentIndex(languageIndex == -1 ? 0 : languageIndex);
-    ui->spinWidth->setValue(iniFile.getWidth());
-    ui->spinHeight->setValue(iniFile.getHeight());
-    ui->spinLeft->setValue(iniFile.getLeft());
-    ui->spinTop->setValue(iniFile.getTop());
-    ui->spinFramerate->setValue(iniFile.getFramerate());
-    ui->spinExposure->setValue(iniFile.getExposure());
+    ui->spinWidth->setValue(Global::ini.getWidth());
+    ui->spinHeight->setValue(Global::ini.getHeight());
+    ui->spinLeft->setValue(Global::ini.getLeft());
+    ui->spinTop->setValue(Global::ini.getTop());
+    ui->spinFramerate->setValue(Global::ini.getFramerate());
+    ui->spinExposure->setValue(Global::ini.getExposure());
 }
 
 SettingsWindow::~SettingsWindow()
@@ -32,24 +34,51 @@ void SettingsWindow::changeEvent(QEvent *event)
 
 void SettingsWindow::on_comboBoxLanguage_currentIndexChanged(const QString &arg1)
 {
-    language.change(arg1);
+    Global::lang.change(arg1);
 }
 
 
 void SettingsWindow::on_buttonBox_accepted()
 {
-    iniFile.setLanguage( ui->comboBoxLanguage->currentText() );
-    iniFile.setWidth(ui->spinWidth->value());
-    iniFile.setHeight(ui->spinHeight->value());
-    iniFile.setLeft(ui->spinLeft->value());
-    iniFile.setTop(ui->spinTop->value());
-    iniFile.setFramerate(ui->spinFramerate->value());
-    iniFile.setExposure(ui->spinExposure->value());
-    iniFile.save();
+    Global::ini.setLanguage( ui->comboBoxLanguage->currentText() );
+    Global::ini.setWidth(ui->spinWidth->value());
+    Global::ini.setHeight(ui->spinHeight->value());
+    Global::ini.setLeft(ui->spinLeft->value());
+    Global::ini.setTop(ui->spinTop->value());
+    Global::ini.setFramerate(ui->spinFramerate->value());
+    Global::ini.setExposure(ui->spinExposure->value());
+    Global::ini.save();
+    m_camera->setGraphicsView(nullptr);
 }
 
 void SettingsWindow::on_SettingsWindow_rejected()
 {
-    language.change(iniFile.getLanguage());
+    Global::lang.change(Global::ini.getLanguage());
+    m_camera->setGraphicsView(nullptr);
+}
+
+
+void SettingsWindow::on_spinFramerate_valueChanged(double arg1)
+{
+    // Global::camera.setFrameRate(arg1);
+    qDebug() << arg1;
+}
+
+
+void SettingsWindow::on_spinExposure_valueChanged(double arg1)
+{
+    // Global::camera.setExposure(arg1);
+    qDebug() << arg1;
+}
+
+
+void SettingsWindow::on_spinWidth_valueChanged(int arg1)
+{
+    // Global::camera.setWidth(arg1);
+}
+
+void SettingsWindow::on_spinLeft_valueChanged(int arg1)
+{
+    // Global::camera.setOffsetX(arg1);
 }
 

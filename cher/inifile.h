@@ -1,7 +1,7 @@
 #ifndef INIFILE_H
 #define INIFILE_H
 
-#include <QSettings>
+#include <QString>
 
 class IniFile
 {
@@ -14,8 +14,7 @@ class IniFile
     int Left;
     int Top;
 public:
-    IniFile(const QString &fileName);
-    void load();
+    void load(const QString &fileName);
     void save();
     const QString &getLanguage() const;
     void setLanguage(const QString &newLanguage);

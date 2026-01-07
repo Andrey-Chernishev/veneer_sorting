@@ -22,6 +22,16 @@
      <property name="frameShadow">
       <enum>QFrame::Raised</enum>
      </property>
+     <widget class="QGraphicsView" name="graphicsView">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>551</width>
+        <height>421</height>
+       </rect>
+      </property>
+     </widget>
     </widget>
    </item>
    <item>
@@ -183,7 +193,7 @@
            <string> ms</string>
           </property>
           <property name="maximum">
-           <double>1000.000000000000000</double>
+           <double>100000.000000000000000</double>
           </property>
          </widget>
         </item>

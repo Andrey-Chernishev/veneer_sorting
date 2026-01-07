@@ -1,21 +1,20 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "settingswindow.h"
-
-// #include <peak_afl/peak_afl.hpp>
-#include <peak/peak.hpp>
+#include "cher/global.h"
 
 MainWindow::MainWindow(QWidget *parent) :
     QMainWindow(parent),
-    ui(new Ui::MainWindow),
-    iniFile(qAppName()+".ini")
+    ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
-    language.change(iniFile.getLanguage());
+    camera.init(this, ui->graphicsView, Global::ini);
+    camera.setExposure(30000);
+    camera.setFrameRate(2);
 
-    // initialize IDS peak genericAPI library
-    // peak::Library::Initialize();
-    // peak::afl::library::Init();
+    // camera.debugAllParams();
+    // ui->graphicsView->setFixedWidth(Global::ini.getWidth());
+    // ui->graphicsView->setFixedHeight(Global::ini.getHeight());
 }
 
 MainWindow::~MainWindow()
@@ -27,13 +26,15 @@ void MainWindow::changeEvent(QEvent *event)
 {
     if (event->type() == QEvent::LanguageChange) {
         ui->retranslateUi(this);
+        ui->pushButtonSettings->adjustSize();
     }
-    ui->pushButtonSettings->adjustSize();
 }
 
 void MainWindow::on_pushButtonSettings_clicked()
 {
-    SettingsWindow sw(iniFile, language);
+    camera.setGraphicsView(nullptr);
+    SettingsWindow sw(&camera);
     sw.setModal(true);
     sw.exec();
+    camera.setGraphicsView(ui->graphicsView);
 }
