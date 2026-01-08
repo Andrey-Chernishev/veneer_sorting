@@ -59,14 +59,9 @@ public:
     std::string key();
     std::shared_ptr<peak::core::NodeMap> nodeMapRemoteDevice() const;
 
-    void setBufferCountMinSequencer(int bufferCountMinSequencer);
-
-    void loadUserSet(const std::string& userSet = "Default");
     void prepareAcquisition(AcquisitionType type = AcquisitionType::Freerun, int param = 0);
     bool startAcquisition();
     bool stopAcquisition();
-    void enableSequencerConfiguration(bool mode);
-    void enableSequencer(bool mode);
 
 signals:
     void imageReceived(
@@ -87,7 +82,6 @@ private:
     ImageConverterWorker* m_converterWorker;
     QThread m_converterThread;
 
-    int m_bufferCountMinSequencer = 8;
     bool m_acquisitionStarted;
     std::shared_ptr<peak::core::nodes::EnumerationNode> m_triggerSelectorNode;
     std::string m_triggerSelectorEntry;

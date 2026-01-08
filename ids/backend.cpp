@@ -65,37 +65,6 @@ void BackEnd::init()
         return;
     }
 
-    if(!m_nodeMap->HasNode("SequencerSetSelector"))
-    {
-        emit error("The camera does not support the sequencer feature. Make sure the correct camera is connected and try "
-                   "to disconnect all other cameras.");
-        return;
-    }
-
-    // make sure the camera supports the sequencer by checking that all required nodes are available
-    try
-    {
-        m_nodeMap->FindNode("SequencerMode");
-        m_nodeMap->FindNode("SequencerConfigurationMode");
-        m_nodeMap->FindNode("SequencerSetSelector");
-        m_nodeMap->FindNode("SequencerPathSelector");
-        m_nodeMap->FindNode("SequencerSetNext");
-        m_nodeMap->FindNode("SequencerTriggerSource");
-        m_nodeMap->FindNode("SequencerTriggerActivation");
-        m_nodeMap->FindNode("SequencerSetSave");
-        m_nodeMap->FindNode("SequencerSetLoad");
-    }
-    catch (std::exception& e)
-    {
-        qDebug() << "[BackEnd::init] EXCEPTION: " << e.what();
-        emit error("The camera does not support the sequencer feature. Make sure the correct camera is connected and try "
-                   "to disconnect all other cameras.");
-        return;
-    }
-
-    // for initial preparation, load default userset
-    m_camera->loadUserSet("Default");
-
     // emit signal that camera has been opened
     emit cameraOpened();
 
@@ -110,16 +79,7 @@ void BackEnd::cameraSettingsStartup()
     }
 
     // prepare for continuously triggered acquisition using the pwm as trigger source
-    m_camera->prepareAcquisition(AcquisitionType::ContinousPwmTrigger, 25);
-
-    // make sure, the camera object allocates an adequate number of image buffers for sequencer
-    m_camera->setBufferCountMinSequencer(m_sequencerDuration * 2);
-
-    // start sequencer configuration
-    m_camera->enableSequencerConfiguration(true);
-
-    // prepare 4 (m_sequencerDuration) sequencer sets, that can be configured later
-    prepareSequencer(m_sequencerDuration);
+    // m_camera->prepareAcquisition(AcquisitionType::ContinousPwmTrigger, 25);
 
     // start image acquisition of the camera
     startAcquisition();
@@ -195,14 +155,9 @@ void BackEnd::openCamera(int index)
 
         // connect the camera signals to the corresponding signals of the backend
         connect(m_camera.get(), &Camera::imageReceived, this, &BackEnd::imageReceived);
-        connect(m_camera.get(), &Camera::nodeListChanged, this, &BackEnd::nodeListChanged);
 
-        // update the nodemap and let the camera object generate a nodelist, usable for GUI interaction
-        m_camera->updateNodeList();
+        // update the nodemap
         m_nodeMap = m_camera->nodeMapRemoteDevice();
-        m_nodeList = m_camera->nodeList();
-        emit nodeListChanged();
-
 
         qDebug() << "[BackEnd::openCamera] camera opened";
     }
@@ -224,9 +179,6 @@ void BackEnd::closeCamera()
         // stop image acquisition
         stopAcquisition();
 
-        // clear the node list
-        m_nodeList = std::make_shared<NodeListModel>();
-        emit nodeListChanged();
         m_nodeMap = nullptr;
 
         // close the camera
@@ -296,9 +248,6 @@ void BackEnd::applyPixelFormat(int index)
         restart = true;
     }
 
-    // apply PixelFormat
-    m_nodeList->get("PixelFormat")->entryListModel()->setCurrentIndex(index);
-
     // restart acquisition if necessary
     if (restart)
     {
@@ -364,154 +313,12 @@ void BackEnd::resetRoi()
     }
 }
 
-void BackEnd::prepareSequencer(int sequencerDuration)
-{
-    if(!m_nodeMap)
-    {
-        return;
-    }
-
-    try
-    {
-        // prepare the given number of sequencer sets with some presets
-        for (int i = 0; i < sequencerDuration; ++i)
-        {
-            // configure the sequencer path
-            m_nodeMap->FindNode<peak::core::nodes::IntegerNode>("SequencerSetSelector")->SetValue(i);
-            m_nodeMap->FindNode<peak::core::nodes::IntegerNode>("SequencerPathSelector")->SetValue(0);
-            m_nodeMap->FindNode<peak::core::nodes::IntegerNode>("SequencerSetNext")
-                ->SetValue((i + 1) % sequencerDuration);
-
-            // set the sequencer trigger source to the start of each exposure
-            m_nodeMap->FindNode<peak::core::nodes::EnumerationNode>("SequencerTriggerSource")
-                ->SetCurrentEntry("ExposureStart");
-            m_nodeMap->FindNode<peak::core::nodes::EnumerationNode>("SequencerTriggerActivation")
-                ->SetCurrentEntry("RisingEdge");
-
-            // save the sequencer set to make sure, the sequencer set is valid
-            m_nodeMap->FindNode<peak::core::nodes::CommandNode>("SequencerSetSave")->Execute();
-            m_nodeMap->FindNode<peak::core::nodes::CommandNode>("SequencerSetSave")->WaitUntilDone();
-        }
-        qDebug() << "[BackEnd::setSequencerConfiguration] sequencer configuration finished";
-
-        // Enable Chunks
-        m_nodeMap->FindNode<peak::core::nodes::BooleanNode>("ChunkModeActive")->SetValue(true);
-        m_nodeMap->FindNode<peak::core::nodes::EnumerationNode>("ChunkSelector")
-            ->SetCurrentEntry("SequencerSetActive");
-        m_nodeMap->FindNode<peak::core::nodes::BooleanNode>("ChunkEnable")->SetValue(true);
-
-        // For GEV devices, additional chunks must be enabled
-        m_nodeMap->FindNode<peak::core::nodes::EnumerationNode>("ChunkSelector")->SetCurrentEntry("Width");
-        m_nodeMap->FindNode<peak::core::nodes::BooleanNode>("ChunkEnable")->SetValue(true);
-        m_nodeMap->FindNode<peak::core::nodes::EnumerationNode>("ChunkSelector")->SetCurrentEntry("Height");
-        m_nodeMap->FindNode<peak::core::nodes::BooleanNode>("ChunkEnable")->SetValue(true);
-        m_nodeMap->FindNode<peak::core::nodes::EnumerationNode>("ChunkSelector")
-            ->SetCurrentEntry("PixelFormat");
-        m_nodeMap->FindNode<peak::core::nodes::BooleanNode>("ChunkEnable")->SetValue(true);
-
-        // for IDS cameras, activate ChunkTimestamp
-        const auto vendorName = m_nodeMap->FindNode<peak::core::nodes::StringNode>("DeviceVendorName")
-                                    ->Value();
-        if (vendorName.find("IDS") != std::string::npos)
-        {
-            m_nodeMap->FindNode<peak::core::nodes::EnumerationNode>("ChunkSelector")
-                ->SetCurrentEntry("Timestamp");
-            m_nodeMap->FindNode<peak::core::nodes::BooleanNode>("ChunkEnable")->SetValue(true);
-        }
-    }
-    catch (const std::exception& e)
-    {
-        qDebug() << "[BackEnd::prepareSequencer] EXCEPTION: " << e.what();
-    }
-}
-
-void BackEnd::loadSequencerSet(int index)
-{
-    if(!m_nodeMap)
-    {
-        return;
-    }
-
-    try
-    {
-        m_nodeMap->FindNode<peak::core::nodes::IntegerNode>("SequencerSetSelector")->SetValue(index);
-        m_nodeMap->FindNode<peak::core::nodes::CommandNode>("SequencerSetLoad")->Execute();
-        m_nodeMap->FindNode<peak::core::nodes::CommandNode>("SequencerSetLoad")->WaitUntilDone();
-    }
-    catch (const std::exception& e)
-    {
-        qDebug() << "[BackEnd::BackEnd] EXCEPTION: " << e.what();
-    }
-}
-
-void BackEnd::saveSequencerSet(int index)
-{
-    if(!m_nodeMap)
-    {
-        return;
-    }
-
-    try
-    {
-        m_nodeMap->FindNode<peak::core::nodes::IntegerNode>("SequencerSetSelector")->SetValue(index);
-        m_nodeMap->FindNode<peak::core::nodes::CommandNode>("SequencerSetSave")->Execute();
-        m_nodeMap->FindNode<peak::core::nodes::CommandNode>("SequencerSetSave")->WaitUntilDone();
-    }
-    catch (const std::exception& e)
-    {
-        qDebug() << "[BackEnd::BackEnd] EXCEPTION: " << e.what();
-    }
-}
-
-void BackEnd::switchToSequencerAcquisition()
-{
-    if(!m_camera)
-    {
-        return;
-    }
-
-    stopAcquisition();
-    qDebug() << "Stopped!";
-    m_camera->enableSequencerConfiguration(false);
-    qDebug() << "A!";
-    m_camera->prepareAcquisition(AcquisitionType::CountedBurstTrigger, m_sequencerDuration);
-    qDebug() << "B!";
-    m_camera->enableSequencer(true);
-    qDebug() << "C!";
-    startAcquisition();
-    qDebug() << "D!";
-}
-
-void BackEnd::switchToContinuousAcquisition()
-{
-    if(!m_camera)
-    {
-        return;
-    }
-
-    stopAcquisition();
-    m_camera->enableSequencer(false);
-    m_camera->prepareAcquisition(AcquisitionType::ContinousPwmTrigger, 25);
-    m_camera->enableSequencerConfiguration(true);
-    startAcquisition();
-}
-
 void BackEnd::softwareTrigger()
 {
     if (m_acquisitionRunning && m_camera)
     {
         m_camera->softwareTrigger();
     }
-}
-
-int BackEnd::sequencerDuration() const
-{
-    return m_sequencerDuration;
-}
-
-NodeListModel* BackEnd::nodeList() const
-{
-    return m_nodeList.get();
 }
 
 bool BackEnd::acquisitionRunning() const

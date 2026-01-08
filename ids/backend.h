@@ -27,7 +27,6 @@
 #include "acquisitionworker.h"
 #include "camera.h"
 #include "imageconverterworker.h"
-#include "nodelistmodel.h"
 
 #include <peak/data_stream/peak_data_stream.hpp>
 #include <peak/device/peak_device.hpp>
@@ -41,19 +40,15 @@
 class BackEnd : public QObject
 {
     Q_OBJECT
-    Q_PROPERTY(NodeListModel* nodeList READ nodeList NOTIFY nodeListChanged)
     Q_PROPERTY(bool acquisitionRunning READ acquisitionRunning NOTIFY acquisitionRunningChanged)
-    Q_PROPERTY(int sequencerDuration READ sequencerDuration NOTIFY sequencerDurationChanged)
 
 public:
     explicit BackEnd(QObject* parent = nullptr);
     ~BackEnd() override;
 
     // Getter functions for Q_PROPERTY
-    NodeListModel* nodeList() const;
     bool acquisitionRunning() const;
     void updateCameraList();
-    int sequencerDuration() const;
 
     // Handling Cameras
     Q_INVOKABLE void openCamera(int index = -1);
@@ -68,12 +63,6 @@ public:
     Q_INVOKABLE void applyRoi(QRect roi);
     Q_INVOKABLE void resetRoi();
 
-    // Sequencer related functions
-    Q_INVOKABLE void prepareSequencer(int sequencerDuration);
-    Q_INVOKABLE void loadSequencerSet(int index);
-    Q_INVOKABLE void saveSequencerSet(int index);
-
-
     Q_INVOKABLE void init();
 
     Q_INVOKABLE void cameraSettingsStartup();
@@ -84,10 +73,8 @@ public:
 
 signals:
     // NOTIFY signals for Q_PROPERTY
-    void nodeListChanged();
     void sequenceListChanged();
     void acquisitionRunningChanged();
-    void sequencerDurationChanged();
 
     // Other signals
     void imageReceived(
@@ -100,15 +87,11 @@ signals:
     void startupFinished();
 
 public slots:
-    void switchToSequencerAcquisition();
-    void switchToContinuousAcquisition();
     void softwareTrigger();
 
 private:
     // Private variables for Q_PROPERTY
-    std::shared_ptr<NodeListModel> m_nodeList;
     bool m_acquisitionRunning = false;
-    int m_sequencerDuration = 4;
 
     // the IDS peak genericAPI objects
     std::shared_ptr<peak::core::Device> m_device = nullptr;

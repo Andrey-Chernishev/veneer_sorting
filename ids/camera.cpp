@@ -116,29 +116,6 @@ std::shared_ptr<peak::core::NodeMap> Camera::nodeMapRemoteDevice() const
     return m_nodeMapRemoteDevice;
 }
 
-void Camera::setBufferCountMinSequencer(int bufferCountMinSequencer)
-{
-    // set the minimum number of buffers for sequencer acquisition, e.g. 2 x sequence count
-    m_bufferCountMinSequencer = bufferCountMinSequencer;
-    m_converterWorker->setImageCount(bufferCountMinSequencer);
-}
-
-void Camera::loadUserSet(const std::string& userSet)
-{
-    try
-    {
-        m_nodeMapRemoteDevice->FindNode<peak::core::nodes::EnumerationNode>("UserSetSelector")
-            ->SetCurrentEntry(userSet);
-        m_nodeMapRemoteDevice->FindNode<peak::core::nodes::CommandNode>("UserSetLoad")->Execute();
-        m_nodeMapRemoteDevice->FindNode<peak::core::nodes::CommandNode>("UserSetLoad")->WaitUntilDone();
-    }
-    catch (const std::exception& e)
-    {
-        qDebug() << "[Camera::prepareFreerunAcquisition] EXCEPTION: " << e.what();
-        return;
-    }
-}
-
 void Camera::prepareAcquisition(AcquisitionType type, int param)
 {
     try
@@ -263,10 +240,8 @@ bool Camera::startAcquisition()
             auto payloadSize = m_nodeMapRemoteDevice->FindNode<peak::core::nodes::IntegerNode>("PayloadSize")
                                    ->Value();
 
-            // get the minimum number of buffers that must be announced and check that it is not smaller than
-            // the minimum buffer count for sequencer acquisition
             auto bufferCountMinDataStream = m_dataStream->NumBuffersAnnouncedMinRequired();
-            auto bufferCountMax = std::max(bufferCountMinDataStream, static_cast<size_t>(m_bufferCountMinSequencer));
+            auto bufferCountMax = bufferCountMinDataStream;
 
             // allocate and announce image buffers and queue them
             for (size_t bufferCount = 0; bufferCount < bufferCountMax; ++bufferCount)
@@ -376,54 +351,6 @@ bool Camera::stopAcquisition()
     else
     {
         return m_acquisitionStarted;
-    }
-}
-
-void Camera::enableSequencerConfiguration(bool mode)
-{
-    try
-    {
-        if (mode)
-        {
-            // enable sequencer configuration mode
-            auto node = m_nodeMapRemoteDevice->FindNode<peak::core::nodes::EnumerationNode>(
-                "SequencerConfigurationMode");
-            node->SetCurrentEntry(node->FindEntry("On"));
-        }
-        else
-        {
-            // disable sequencer configuration mode
-            auto node = m_nodeMapRemoteDevice->FindNode<peak::core::nodes::EnumerationNode>(
-                "SequencerConfigurationMode");
-            node->SetCurrentEntry(node->FindEntry("Off"));
-        }
-    }
-    catch (const std::exception& e)
-    {
-        qDebug() << "[Camera::enableSequencerConfiguration] EXCEPTION: " << e.what();
-    }
-}
-
-void Camera::enableSequencer(bool mode)
-{
-    try
-    {
-        if (mode)
-        {
-            // enable sequencer mode
-            m_nodeMapRemoteDevice->FindNode<peak::core::nodes::EnumerationNode>("SequencerMode")
-                ->SetCurrentEntry("On");
-        }
-        else
-        {
-            // disable sequencer mode
-            m_nodeMapRemoteDevice->FindNode<peak::core::nodes::EnumerationNode>("SequencerMode")
-                ->SetCurrentEntry("Off");
-        }
-    }
-    catch (const std::exception& e)
-    {
-        qDebug() << "[Camera::enableSequencer] EXCEPTION: " << e.what();
     }
 }
 

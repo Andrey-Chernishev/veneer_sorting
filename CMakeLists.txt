@@ -51,8 +51,8 @@ set(PROJECT_SOURCES
     settingswindow.ui
     ids/acquisitionworker.cpp
     ids/acquisitionworker.h
-    # ids/backend.cpp
-    # ids/backend.h
+    ids/backend.cpp
+    ids/backend.h
     ids/camera.cpp
     ids/camera.h
     ids/imageconverterworker.cpp
@@ -75,7 +75,6 @@ set(PROJECT_SOURCES
 # Setup target executable with the same name as our project
 add_executable (${PROJECT_NAME} ${SAMPLE_TARGET_DEFINITION_ADDENDUM}
     ${PROJECT_SOURCES}
-
 )
 
 # target_sources(${PROJECT_NAME} PUBLIC
