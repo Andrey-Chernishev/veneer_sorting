@@ -8,9 +8,9 @@ MainWindow::MainWindow(QWidget *parent) :
     ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
-    camera.init(this, ui->graphicsView, Global::ini);
-    camera.setExposure(30000);
-    camera.setFrameRate(2);
+    // camera.init(this, ui->graphicsView, Global::ini);
+    // camera.setExposure(30000);
+    // camera.setFrameRate(2);
 
     // camera.debugAllParams();
     // ui->graphicsView->setFixedWidth(Global::ini.getWidth());
@@ -32,9 +32,10 @@ void MainWindow::changeEvent(QEvent *event)
 
 void MainWindow::on_pushButtonSettings_clicked()
 {
-    camera.setGraphicsView(nullptr);
-    SettingsWindow sw(&camera);
+    // camera.setGraphicsView(nullptr);
+    // SettingsWindow sw(&camera);
+    SettingsWindow sw;
     sw.setModal(true);
     sw.exec();
-    camera.setGraphicsView(ui->graphicsView);
+    // camera.setGraphicsView(ui->graphicsView);
 }

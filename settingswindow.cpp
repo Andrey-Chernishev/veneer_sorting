@@ -3,13 +3,14 @@
 #include "cher/global.h"
 #include <QDebug>
 
-SettingsWindow::SettingsWindow(Camera *camera, QWidget *parent) :
+// SettingsWindow::SettingsWindow(Camera *camera, QWidget *parent) :
+SettingsWindow::SettingsWindow(QWidget *parent) :
     QDialog(parent),
     ui(new Ui::SettingsWindow)
 {
     ui->setupUi(this);
-    m_camera = camera;
-    m_camera->setGraphicsView(ui->graphicsView);
+    // m_camera = camera;
+    // m_camera->setGraphicsView(ui->graphicsView);
     int languageIndex = ui->comboBoxLanguage->findText(Global::ini.getLanguage());
     ui->comboBoxLanguage->setCurrentIndex(languageIndex == -1 ? 0 : languageIndex);
     ui->spinWidth->setValue(Global::ini.getWidth());
@@ -48,13 +49,13 @@ void SettingsWindow::on_buttonBox_accepted()
     Global::ini.setFramerate(ui->spinFramerate->value());
     Global::ini.setExposure(ui->spinExposure->value());
     Global::ini.save();
-    m_camera->setGraphicsView(nullptr);
+    // m_camera->setGraphicsView(nullptr);
 }
 
 void SettingsWindow::on_SettingsWindow_rejected()
 {
     Global::lang.change(Global::ini.getLanguage());
-    m_camera->setGraphicsView(nullptr);
+    // m_camera->setGraphicsView(nullptr);
 }
 
 
@@ -81,4 +82,3 @@ void SettingsWindow::on_spinLeft_valueChanged(int arg1)
 {
     // Global::camera.setOffsetX(arg1);
 }
-

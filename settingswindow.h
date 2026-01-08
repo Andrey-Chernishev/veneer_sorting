@@ -1,7 +1,7 @@
 #ifndef SETTINGSWINDOW_H
 #define SETTINGSWINDOW_H
 
-#include "cher/camera.h"
+// #include "cher/camera.h"
 #include <QDialog>
 
 namespace Ui {
@@ -13,7 +13,8 @@ class SettingsWindow : public QDialog
     Q_OBJECT
 
 public:
-    explicit SettingsWindow(Camera *camera, QWidget *parent = nullptr);
+    // explicit SettingsWindow(Camera *camera, QWidget *parent = nullptr);
+    explicit SettingsWindow(QWidget *parent = nullptr);
     ~SettingsWindow();
 
 private slots:
@@ -36,7 +37,7 @@ protected:
 
 private:
     Ui::SettingsWindow *ui;
-    Camera *m_camera;
+    // Camera *m_camera;
 };
 
 #endif // SETTINGSWINDOW_H

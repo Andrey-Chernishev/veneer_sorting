@@ -9,7 +9,7 @@ int main(int argc, char *argv[])
 
     Global::ini.load(qAppName()+".ini");
     Global::lang.change(Global::ini.getLanguage());
-    // Global::Lang.change("ru_RU");
+    // Global::lang.change("ru_RU");
 
     MainWindow w;
     w.show();

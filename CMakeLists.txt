@@ -3,14 +3,19 @@
 # https://www.1stvision.com/cameras/IDS/IDS-manuals/en/sequencer-control.html
 # https://en.ids-imaging.com/manuals/ids-peak/ids-peak-user-manual/2.19/en/program-procedure.html
 
-cmake_minimum_required(VERSION 3.5)
+cmake_minimum_required(VERSION 3.2...3.12 FATAL_ERROR)
 
-set(CMAKE_PREFIX_PATH /opt/ids-peak-with-ueyetl_2.18.1.0-132_amd64)
-#set(CMAKE_PREFIX_PATH /opt/ids-peak-with-ueyetl_2.19.0.0-260_amd64)
+set(CMAKE_PREFIX_PATH /opt/ids-peak-with-ueyetl_2.19.0.0-260_amd64)
 
-project("veneer_sorting" VERSION 0.1 LANGUAGES CXX)
+if(POLICY CMP0076)
+    cmake_policy(SET CMP0076 NEW)
+endif()
+
+# project("veneer_sorting" VERSION 0.1 LANGUAGES CXX)
+project ("veneer_sorting")
 
 option(USE_QT6_VERSION OFF)
+# option(USE_QTQUICK_COMPILER ON)
 
 message (STATUS "[${PROJECT_NAME}] Processing ${CMAKE_CURRENT_LIST_FILE}")
 
@@ -37,75 +42,76 @@ set(TS_FILES
     lang/${PROJECT_NAME}_zh_CN.ts)
 
 set(PROJECT_SOURCES
-        main.cpp
-        mainwindow.cpp
-        mainwindow.h
-        mainwindow.ui
-        settingswindow.cpp
-        settingswindow.h
-        settingswindow.ui
+    main.cpp
+    mainwindow.cpp
+    mainwindow.h
+    mainwindow.ui
+    settingswindow.cpp
+    settingswindow.h
+    settingswindow.ui
+    ids/acquisitionworker.cpp
+    ids/acquisitionworker.h
+    # ids/backend.cpp
+    # ids/backend.h
+    ids/camera.cpp
+    ids/camera.h
+    ids/imageconverterworker.cpp
+    ids/imageconverterworker.h
 
-        ids/autofeatures.cpp
-        ids/autofeatures.h
-        ids/device.cpp
-        ids/device.h
+    cher/camerascene.cpp
+    cher/camerascene.h
+    cher/cameraview.cpp
+    cher/cameraview.h
 
-        cher/acquisitionworker.cpp
-        cher/acquisitionworker.h
-        cher/camera.cpp
-        cher/camera.h
-        cher/camerascene.cpp
-        cher/camerascene.h
-        cher/cameraview.cpp
-        cher/cameraview.h
-        cher/global.cpp
-        cher/global.h
-        cher/inifile.cpp
-        cher/inifile.h
-        cher/language.cpp
-        cher/language.h
-        ${TS_FILES}
+    cher/global.cpp
+    cher/global.h
+    cher/inifile.cpp
+    cher/inifile.h
+    cher/language.cpp
+    cher/language.h
+
+    ${TS_FILES}
 )
-
 # Setup target executable with the same name as our project
-add_executable(${PROJECT_NAME} ${SAMPLE_TARGET_DEFINITION_ADDENDUM}
+add_executable (${PROJECT_NAME} ${SAMPLE_TARGET_DEFINITION_ADDENDUM}
     ${PROJECT_SOURCES}
-    cher/acquisitionworker.cpp cher/acquisitionworker.h
+
 )
-find_package(Qt${QT_VERSION} COMPONENTS Widgets LinguistTools REQUIRED)
+
+# target_sources(${PROJECT_NAME} PUBLIC
+#     ${TS_FILES}
+# )
+
+# Find packages
+find_package (Qt${QT_VERSION} COMPONENTS Widgets LinguistTools REQUIRED)
 
 set_source_files_properties(${TS_FILES} PROPERTIES OUTPUT_LOCATION "${CMAKE_CURRENT_BINARY_DIR}/lang")
 qt5_create_translation(QM_FILES ${CMAKE_SOURCE_DIR} ${TS_FILES})
 target_sources(${PROJECT_NAME} PUBLIC ${QM_FILES})
 
-# Find packages
 if (NOT TARGET ids_peak)
     find_package (ids_peak REQUIRED)
 endif ()
 
-if (NOT TARGET ids_peak_ipl)
-    find_package (ids_peak_ipl REQUIRED)
-endif()
-
-if (NOT TARGET ids_peak_afl)
-    find_package (ids_peak_afl REQUIRED)
+if (NOT TARGET ids_peak_icv)
+    find_package (ids_peak_icv REQUIRED)
 endif()
 
 find_package (Threads REQUIRED)
 
-find_package(Qt${QT_VERSION} COMPONENTS Widgets Core Gui REQUIRED)
+find_package (Qt${QT_VERSION} COMPONENTS Widgets Core Gui REQUIRED)
 set(QT_INSTALL_PREFIX "${_qt${QT_VERSION}Core_install_prefix}")
 
 # Set include directories
 target_include_directories (${PROJECT_NAME}
     PRIVATE ${CMAKE_CURRENT_LIST_DIR}
+    # PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}
 )
 
 # Link against libraries
-target_link_libraries (${PROJECT_NAME}
+target_link_libraries (${PROJECT_NAME} PRIVATE
     ids_peak::ids_peak
-    ids_peak_ipl::ids_peak_ipl
-    ids_peak_afl::ids_peak_afl
+    ids_peak_icv::ids_peak_icv
     ${CMAKE_THREAD_LIBS_INIT}
     Qt${QT_VERSION}::Widgets
     Qt${QT_VERSION}::Core
@@ -115,8 +121,16 @@ target_link_libraries (${PROJECT_NAME}
 # Call deploy functions
 # These functions will add a post-build steps to your target in order to copy all needed files (e.g. DLL's) to the output directory.
 ids_peak_deploy(${PROJECT_NAME})
-ids_peak_ipl_deploy(${PROJECT_NAME})
-ids_peak_afl_deploy(${PROJECT_NAME})
+ids_peak_icv_deploy(${PROJECT_NAME})
+
+if ((CMAKE_CXX_COMPILER_ID MATCHES GNU) OR (CMAKE_CXX_COMPILER_ID MATCHES Clang))
+    # ignore errors in headers from qt widgets include directories
+    foreach (INCLUDE_DIR ${Qt5Widgets_INCLUDE_DIRS})
+        if (NOT "${INCLUDE_DIR}" STREQUAL "/usr/include")
+            set (CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -isystem ${INCLUDE_DIR}")
+        endif ()
+    endforeach ()
+endif ()
 
 # Set C++ standard to 14 (required for ids_peak)
 set_target_properties(${PROJECT_NAME} PROPERTIES
@@ -124,7 +138,6 @@ set_target_properties(${PROJECT_NAME} PROPERTIES
     CXX_STANDARD_REQUIRED ON
     CXX_EXTENSIONS NO
 )
-
 
 # Enable multiprocessing for MSVC
 if (MSVC)
@@ -153,10 +166,6 @@ if (WIN32)
             $<TARGET_FILE:${PROJECT_NAME}>
             )
 endif ()
-
-target_compile_definitions(${PROJECT_NAME}
-    PRIVATE QT_NO_DEPRECATED_WARNINGS
-    )
 
 # For unix Build we need the environment variable GENICAM_GENTL32_PATH respectivily GENICAM_GENTL64_PATH to find the GenTL producer libraries.
 # To set these environment variables a shell script is used. This script can be automatically generated via ids_peak_generate_starter_script.

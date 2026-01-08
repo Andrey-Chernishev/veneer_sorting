@@ -3,7 +3,6 @@
 
 #include "language.h"
 #include "inifile.h"
-#include "camera.h"
 
 namespace Global {
     extern IniFile ini;
