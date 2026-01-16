@@ -51,8 +51,8 @@ set(PROJECT_SOURCES
     settingswindow.ui
     ids/acquisitionworker.cpp
     ids/acquisitionworker.h
-    ids/backend.cpp
-    ids/backend.h
+    # ids/backend.cpp
+    # ids/backend.h
     ids/camera.cpp
     ids/camera.h
     ids/imageconverterworker.cpp

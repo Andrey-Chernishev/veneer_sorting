@@ -35,11 +35,14 @@
 #include <peak/device/peak_device_descriptor.hpp>
 #include <peak/node_map/peak_node_map.hpp>
 
+#include <QGraphicsView>
 #include <QImage>
 #include <QObject>
 #include <QThread>
 
 #include <string>
+
+#include "cher/cameraview.h"
 
 enum AcquisitionType
 {
@@ -53,26 +56,48 @@ class Camera : public QObject
 {
     Q_OBJECT
 public:
-    explicit Camera(const std::shared_ptr<peak::core::DeviceDescriptor>& deviceDescriptor);
-    void close();
+    explicit Camera();
+    ~Camera();
+    void openCamera(int index = -1);
+    void closeCamera();
+    void setGraphicsView(QGraphicsView *graphicsView=nullptr);
+    template<typename T>
+    T setParamDown(const char *name, T value);
+    void setExposure(double value);
+    void setFrameRate(double value);
+    void setROI(QRect roi);
+
+    template<typename T>
+    void debugParamFull(std::shared_ptr<T> node);
+    void debugParam(const char *name);
+    void debugAllParams();
 
     std::string key();
     std::shared_ptr<peak::core::NodeMap> nodeMapRemoteDevice() const;
 
+    void setBufferCountMinSequencer(int bufferCountMinSequencer);
+
+    void loadUserSet(const std::string& userSet = "Default");
     void prepareAcquisition(AcquisitionType type = AcquisitionType::Freerun, int param = 0);
     bool startAcquisition();
     bool stopAcquisition();
+    void enableSequencerConfiguration(bool mode);
+    void enableSequencer(bool mode);
+    QGraphicsRectItem *m_rectangle = nullptr;
 
 signals:
-    void imageReceived(
-        QImage image, unsigned int iterator, unsigned long long timestamp, unsigned long long timestampDelta);
     void counterReceived(const unsigned int, const unsigned int);
+    void error(QString message);
 
 public slots:
+    void imageReceived(QImage image, unsigned int iterator, unsigned long long timestamp, unsigned long long timestampDelta);
     void onCounterReceived(unsigned int, unsigned int);
     void softwareTrigger();
 
 private:
+    static int m_instances;
+    std::shared_ptr<CameraView> m_cameraView;
+
     std::shared_ptr<peak::core::Device> m_device;
     std::shared_ptr<peak::core::DataStream> m_dataStream;
     std::shared_ptr<peak::core::NodeMap> m_nodeMapRemoteDevice;
@@ -82,6 +107,7 @@ private:
     ImageConverterWorker* m_converterWorker;
     QThread m_converterThread;
 
+    int m_bufferCountMinSequencer = 8;
     bool m_acquisitionStarted;
     std::shared_ptr<peak::core::nodes::EnumerationNode> m_triggerSelectorNode;
     std::string m_triggerSelectorEntry;

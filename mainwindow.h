@@ -2,7 +2,7 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
-// #include "cher/camera.h"
+#include "ids/camera.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -21,7 +21,7 @@ private slots:
 
 private:
     Ui::MainWindow *ui;
-    // Camera camera;
+    std::shared_ptr<Camera> camera;
 
 protected:
     void changeEvent(QEvent *event) override;

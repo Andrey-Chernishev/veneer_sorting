@@ -4,21 +4,23 @@
 #include "camerascene.h"
 #include <QGraphicsView>
 
-class CameraView : public QWidget
+class CameraView : public QObject
 {
     Q_OBJECT
 public:
-    explicit CameraView(QGraphicsView *graphicsView, QWidget *parent = nullptr);
+    explicit CameraView();
     void setGraphicsView(QGraphicsView *graphicsView = nullptr);
     void setFixedWidth(int w);
     void setFixedHeight(int h);
 
+    std::shared_ptr<CameraScene> scene() const;
+
 private:
-    CameraScene *m_scene;
+    std::shared_ptr<CameraScene> m_scene;
     QGraphicsView *m_view;
 
 public slots:
-    void onImageReceived(QImage image);
+    void imageReceived(QImage image, unsigned int iterator, unsigned long long timestamp, unsigned long long timestampDelta);
 };
 
 #endif // CAMERAVIEW_H

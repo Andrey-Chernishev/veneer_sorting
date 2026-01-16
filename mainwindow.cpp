@@ -1,20 +1,21 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "settingswindow.h"
-#include "cher/global.h"
+#include <QDebug>
+#include <QGraphicsRectItem>
 
 MainWindow::MainWindow(QWidget *parent) :
     QMainWindow(parent),
     ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
-    // camera.init(this, ui->graphicsView, Global::ini);
-    // camera.setExposure(30000);
-    // camera.setFrameRate(2);
-
-    // camera.debugAllParams();
-    // ui->graphicsView->setFixedWidth(Global::ini.getWidth());
-    // ui->graphicsView->setFixedHeight(Global::ini.getHeight());
+    camera = std::make_shared<Camera>();
+    camera->setGraphicsView(ui->graphicsView);
+    camera->setFrameRate(1);
+    camera->setExposure(90000);
+    // camera->setROI(QRect(702,430,752,480));
+    // camera->debugAllParams();
+    camera->startAcquisition();
 }
 
 MainWindow::~MainWindow()
