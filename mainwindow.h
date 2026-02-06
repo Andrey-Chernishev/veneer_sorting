@@ -3,6 +3,8 @@
 
 #include <QMainWindow>
 #include "ids/camera.h"
+#include "cher/inifile.h"
+#include "cher/language.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -17,11 +19,13 @@ public:
     ~MainWindow();
 
 private slots:
-    void on_pushButtonSettings_clicked();
+    void on_actionSettings_triggered();
 
 private:
     Ui::MainWindow *ui;
-    std::shared_ptr<Camera> camera;
+    std::shared_ptr<Camera> camera = nullptr;
+    std::shared_ptr<IniFile> ini = nullptr;
+    std::shared_ptr<Language> lang = nullptr;
 
 protected:
     void changeEvent(QEvent *event) override;

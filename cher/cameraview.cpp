@@ -24,12 +24,14 @@ void CameraView::setGraphicsView(QGraphicsView *graphicsView)
 
 void CameraView::setFixedWidth(int w)
 {
-    m_view->setFixedWidth(w);
+    if( m_view != nullptr )
+        m_view->setFixedWidth(w);
 }
 
 void CameraView::setFixedHeight(int h)
 {
-    m_view->setFixedHeight(h);
+    if( m_view != nullptr )
+        m_view->setFixedHeight(h);
 }
 
 std::shared_ptr<CameraScene> CameraView::scene() const

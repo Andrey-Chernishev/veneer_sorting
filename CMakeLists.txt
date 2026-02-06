@@ -1,7 +1,10 @@
+# https://en.ids-imaging.com/ids-peak.html
+# https://en.ids-imaging.com/download-peak.html
+# https://en.ids-imaging.com/manuals/ids-peak/ids-peak-user-manual/2.19/en/program-procedure.html
+
 # https://www.1stvision.com/cameras/IDS/IDS-manuals/en/program-set-roi.html
 # Расскажи про "Быстрое перемещение ROI" на C++
 # https://www.1stvision.com/cameras/IDS/IDS-manuals/en/sequencer-control.html
-# https://en.ids-imaging.com/manuals/ids-peak/ids-peak-user-manual/2.19/en/program-procedure.html
 
 cmake_minimum_required(VERSION 3.2...3.12 FATAL_ERROR)
 

@@ -62,10 +62,15 @@ public:
     void closeCamera();
     void setGraphicsView(QGraphicsView *graphicsView=nullptr);
     template<typename T>
-    T setParamDown(const char *name, T value);
+    T setIntParamUp(const char *name, T value);
+    template<typename T>
+    T setIntParamDown(const char *name, T value);
+
     void setExposure(double value);
     void setFrameRate(double value);
-    void setROI(QRect roi);
+    void setCrop(QRect crop);
+    void resetCrop();
+    void updateCameraViewSize();
 
     template<typename T>
     void debugParamFull(std::shared_ptr<T> node);
@@ -83,7 +88,23 @@ public:
     bool stopAcquisition();
     void enableSequencerConfiguration(bool mode);
     void enableSequencer(bool mode);
-    QGraphicsRectItem *m_rectangle = nullptr;
+
+    std::shared_ptr<CameraView> m_cameraView;
+    std::shared_ptr<QGraphicsRectItem> m_greenRectangle = nullptr;
+
+    const char *const strFrameRate = "AcquisitionFrameRate";
+    const char *const strExposureTime = "ExposureTime";
+    const char *const strGain = "Gain";
+    const char *const strOffsetX = "OffsetX";
+    const char *const strOffsetY = "OffsetY";
+    const char *const strWidth = "Width";
+    const char *const strHeight = "Height";
+
+    QRect sensor() const;
+
+    void setVirtualCrop(const QRect &newVirtualCrop);
+
+    QRect virtualCrop() const;
 
 signals:
     void counterReceived(const unsigned int, const unsigned int);
@@ -95,8 +116,19 @@ public slots:
     void softwareTrigger();
 
 private:
+    inline auto getFrameRateNode() {return m_nodeMapRemoteDevice->FindNode<peak::core::nodes::FloatNode>(strFrameRate);}
+    inline auto getExposureNode()  {return m_nodeMapRemoteDevice->FindNode<peak::core::nodes::FloatNode>(strExposureTime);}
+    inline auto getGainNode()      {return m_nodeMapRemoteDevice->FindNode<peak::core::nodes::FloatNode>(strGain);}
+    inline auto getOffsetXNode()   {return m_nodeMapRemoteDevice->FindNode<peak::core::nodes::IntegerNode>(strOffsetX);}
+    inline auto getOffsetYNode()   {return m_nodeMapRemoteDevice->FindNode<peak::core::nodes::IntegerNode>(strOffsetY);}
+    inline auto getWidthNode()     {return m_nodeMapRemoteDevice->FindNode<peak::core::nodes::IntegerNode>(strWidth);}
+    inline auto getHeightNode()    {return m_nodeMapRemoteDevice->FindNode<peak::core::nodes::IntegerNode>(strHeight);}
+
     static int m_instances;
-    std::shared_ptr<CameraView> m_cameraView;
+    QRect m_sensor;      // Физический размер матрицы камеры
+    QRect m_realCrop;    // Координаты и размеры ROI - реально получаемой из камеры картинки (кратны .Increment(), часто чуть шире, чем нужно)
+    QRect m_virtualCrop; // Координаты и размеры нужного кропа на сенсоре
+    QRect m_image;       // Координаты и размеры нужной картинки внутри получаемого кропа (m_realCrop, использовать при обработке чистовой картинки)
 
     std::shared_ptr<peak::core::Device> m_device;
     std::shared_ptr<peak::core::DataStream> m_dataStream;

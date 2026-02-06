@@ -15,9 +15,9 @@ public:
 
     std::shared_ptr<CameraScene> scene() const;
 
+    QGraphicsView *m_view;
 private:
     std::shared_ptr<CameraScene> m_scene;
-    QGraphicsView *m_view;
 
 public slots:
     void imageReceived(QImage image, unsigned int iterator, unsigned long long timestamp, unsigned long long timestampDelta);

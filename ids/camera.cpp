@@ -37,9 +37,12 @@ Camera::Camera()
         qRegisterMetaType<std::shared_ptr<peak::core::Buffer>>();
     }
 
+    m_greenRectangle = std::make_shared<QGraphicsRectItem>(0,0,752,480);
+    m_greenRectangle->setPen(QPen(Qt::green, 2, Qt::SolidLine, Qt::SquareCap, Qt::MiterJoin));
+    m_greenRectangle->hide();
+
     m_cameraView = std::make_shared<CameraView>();
-    m_rectangle = m_cameraView->scene()->addRect(50, 50, 200, 100);
-    m_rectangle->setPen(QPen(Qt::green, 2, Qt::SolidLine, Qt::SquareCap, Qt::MiterJoin));
+    m_cameraView->scene()->addItem(m_greenRectangle.get());
 
     openCamera();
 
@@ -158,6 +161,9 @@ void Camera::openCamera(int index)
             return;
         }
 
+        m_sensor.setRect(getOffsetXNode()->Minimum(), getOffsetYNode()->Minimum(), getWidthNode()->Maximum(), getHeightNode()->Maximum());
+        m_image = m_virtualCrop = m_realCrop = m_sensor;
+        qDebug() << "Real crop:" << m_sensor.width() << m_sensor.height();
         qDebug() << "[Camera::openCamera] camera opened";
     }
     catch (const std::exception& e)
@@ -203,13 +209,15 @@ void Camera::closeCamera()
 void Camera::setGraphicsView(QGraphicsView *graphicsView)
 {
     m_cameraView->setGraphicsView(graphicsView);
+    m_cameraView->setFixedWidth(m_realCrop.width());
+    m_cameraView->setFixedHeight(m_realCrop.height());
 }
 
 void Camera::setExposure(double value)
 {
     try
     {
-        return m_nodeMapRemoteDevice->FindNode<peak::core::nodes::FloatNode>("ExposureTime")->SetValue(value);
+        return getExposureNode()->SetValue(value*1000);
     }
     catch (const std::exception& e)
     {
@@ -222,7 +230,7 @@ void Camera::setFrameRate(double value)
 {
     try
     {
-        return m_nodeMapRemoteDevice->FindNode<peak::core::nodes::FloatNode>("AcquisitionFrameRate")->SetValue(value);
+        return getFrameRateNode()->SetValue(value);
     }
     catch (const std::exception& e)
     {
@@ -231,7 +239,7 @@ void Camera::setFrameRate(double value)
     }
 }
 
-void Camera::setROI(QRect roi)
+void Camera::setCrop(QRect crop)
 {
     bool restart = false;
     if (m_acquisitionStarted)
@@ -242,16 +250,25 @@ void Camera::setROI(QRect roi)
 
     try
     {
-        setParamDown("Width", m_nodeMapRemoteDevice->FindNode<peak::core::nodes::IntegerNode>("Width")->Minimum());
-        auto x = setParamDown("OffsetX", roi.x());
-        auto width = setParamDown("Width", roi.width());
-        m_cameraView->setFixedWidth(width);
+        setIntParamDown(strWidth, getWidthNode()->Minimum());
+        m_realCrop.setX(setIntParamDown(strOffsetX, crop.x()));
+        m_virtualCrop.setX(crop.x());
+        m_image.setX(m_virtualCrop.x() - m_realCrop.x());
 
-        setParamDown("Height", m_nodeMapRemoteDevice->FindNode<peak::core::nodes::IntegerNode>("Height")->Minimum());
-        auto y = setParamDown("OffsetY", roi.y());
-        auto height = setParamDown("Height", roi.height());
-        m_cameraView->setFixedHeight(height);
-        debugAllParams();
+        m_realCrop.setWidth(setIntParamUp(strWidth, crop.width()));
+        m_virtualCrop.setWidth(crop.width());
+        m_image.setWidth(m_virtualCrop.width());
+
+        setIntParamDown(strHeight, getHeightNode()->Minimum());
+        m_realCrop.setY(setIntParamDown(strOffsetY, crop.y()));
+        m_virtualCrop.setY(crop.y());
+        m_image.setY(m_virtualCrop.y() - m_realCrop.y());
+
+        m_realCrop.setHeight(setIntParamUp(strHeight, crop.height()));
+        m_virtualCrop.setHeight(crop.height());
+        m_image.setHeight(m_virtualCrop.height());
+
+        // debugAllParams();
     }
     catch (const std::exception& e)
     {
@@ -262,6 +279,22 @@ void Camera::setROI(QRect roi)
     if (restart)
     {
         startAcquisition();
+    }
+    m_cameraView->setFixedWidth(m_realCrop.width());
+    m_cameraView->setFixedHeight(m_realCrop.height());
+}
+
+void Camera::resetCrop()
+{
+    setCrop(m_sensor);
+}
+
+void Camera::updateCameraViewSize()
+{
+    if (m_cameraView != nullptr)
+    {
+        m_cameraView->setFixedWidth(m_realCrop.width());
+        m_cameraView->setFixedHeight(m_realCrop.height());
     }
 }
 
@@ -572,6 +605,21 @@ void Camera::softwareTrigger()
     m_triggerNode->Execute();
 }
 
+QRect Camera::virtualCrop() const
+{
+    return m_virtualCrop;
+}
+
+void Camera::setVirtualCrop(const QRect &newVirtualCrop)
+{
+    m_virtualCrop = newVirtualCrop;
+}
+
+QRect Camera::sensor() const
+{
+    return m_sensor;
+}
+
 template<typename T>
 void Camera::debugParamFull(std::shared_ptr<T> node)
 {
@@ -643,7 +691,13 @@ void Camera::debugAllParams()
 }
 
 template<typename T>
-T Camera::setParamDown(const char *name, T value)
+T Camera::setIntParamUp(const char *name, T value)
+{
+    return setIntParamDown(name, value); // Wrong !!!
+}
+
+template<typename T>
+T Camera::setIntParamDown(const char *name, T value)
 {
     auto node = m_nodeMapRemoteDevice->FindNode<peak::core::nodes::IntegerNode>(name);
     auto min = node->Minimum();
@@ -655,8 +709,8 @@ T Camera::setParamDown(const char *name, T value)
         value = max;
     else
         value = ((value-min)/inc)*inc+min;
-    qDebug() << "Old" << name << "=" << node->Value();
+    // qDebug() << "Old" << name << "=" << node->Value();
     node->SetValue(value);
-    qDebug() << "New" << name << "=" << node->Value();
+    // qDebug() << "New" << name << "=" << node->Value();
     return node->Value();
 }

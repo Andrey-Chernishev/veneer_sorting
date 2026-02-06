@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>983</width>
-    <height>518</height>
+    <width>910</width>
+    <height>466</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -22,16 +22,58 @@
      <property name="frameShadow">
       <enum>QFrame::Raised</enum>
      </property>
-     <widget class="QGraphicsView" name="graphicsView">
-      <property name="geometry">
-       <rect>
-        <x>0</x>
-        <y>0</y>
-        <width>551</width>
-        <height>421</height>
-       </rect>
-      </property>
-     </widget>
+     <layout class="QGridLayout" name="gridLayout">
+      <item row="0" column="0">
+       <layout class="QGridLayout" name="gridLayoutVideo">
+        <item row="1" column="1">
+         <widget class="QGraphicsView" name="graphicsView"/>
+        </item>
+        <item row="0" column="1">
+         <widget class="QSlider" name="SliderOffsetX">
+          <property name="layoutDirection">
+           <enum>Qt::LeftToRight</enum>
+          </property>
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="0">
+         <widget class="QSlider" name="SliderOffsetY">
+          <property name="layoutDirection">
+           <enum>Qt::LeftToRight</enum>
+          </property>
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+          <property name="invertedAppearance">
+           <bool>true</bool>
+          </property>
+          <property name="invertedControls">
+           <bool>false</bool>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="2">
+         <widget class="QSlider" name="SliderHeight">
+          <property name="orientation">
+           <enum>Qt::Vertical</enum>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="1">
+         <widget class="QSlider" name="SliderWidth">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+          <property name="invertedAppearance">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
     </widget>
    </item>
    <item>
@@ -63,10 +105,13 @@
      <layout class="QVBoxLayout" name="verticalLayout">
       <item>
        <layout class="QFormLayout" name="formLayout">
-        <item row="0" column="0">
-         <widget class="QLabel" name="labelLanguage">
+        <item row="1" column="1">
+         <widget class="QComboBox" name="comboBoxCamera"/>
+        </item>
+        <item row="1" column="0">
+         <widget class="QLabel" name="label">
           <property name="text">
-           <string>Language</string>
+           <string>Camera</string>
           </property>
          </widget>
         </item>
@@ -104,80 +149,14 @@
           </item>
          </widget>
         </item>
-        <item row="1" column="0">
-         <widget class="QLabel" name="labelFramerate">
+        <item row="0" column="0">
+         <widget class="QLabel" name="labelLanguage">
           <property name="text">
-           <string>Framerate</string>
+           <string>Language</string>
           </property>
          </widget>
         </item>
-        <item row="2" column="0">
-         <widget class="QLabel" name="labelExposure">
-          <property name="text">
-           <string>Exposure</string>
-          </property>
-         </widget>
-        </item>
-        <item row="3" column="0">
-         <widget class="QLabel" name="labelWidth">
-          <property name="text">
-           <string>Width</string>
-          </property>
-         </widget>
-        </item>
-        <item row="4" column="0">
-         <widget class="QLabel" name="labelHeight">
-          <property name="text">
-           <string>Height</string>
-          </property>
-         </widget>
-        </item>
-        <item row="5" column="0">
-         <widget class="QLabel" name="labelLeft">
-          <property name="text">
-           <string>Left</string>
-          </property>
-         </widget>
-        </item>
-        <item row="6" column="0">
-         <widget class="QLabel" name="labelTop">
-          <property name="text">
-           <string>Top</string>
-          </property>
-         </widget>
-        </item>
-        <item row="3" column="1">
-         <widget class="QSpinBox" name="spinWidth">
-          <property name="maximum">
-           <number>10000</number>
-          </property>
-          <property name="value">
-           <number>0</number>
-          </property>
-         </widget>
-        </item>
-        <item row="4" column="1">
-         <widget class="QSpinBox" name="spinHeight">
-          <property name="maximum">
-           <number>10000</number>
-          </property>
-         </widget>
-        </item>
-        <item row="5" column="1">
-         <widget class="QSpinBox" name="spinLeft">
-          <property name="maximum">
-           <number>10000</number>
-          </property>
-         </widget>
-        </item>
-        <item row="6" column="1">
-         <widget class="QSpinBox" name="spinTop">
-          <property name="maximum">
-           <number>10000</number>
-          </property>
-         </widget>
-        </item>
-        <item row="1" column="1">
+        <item row="2" column="1">
          <widget class="QDoubleSpinBox" name="spinFramerate">
           <property name="suffix">
            <string> fps</string>
@@ -187,13 +166,71 @@
           </property>
          </widget>
         </item>
-        <item row="2" column="1">
+        <item row="2" column="0">
+         <widget class="QLabel" name="labelFramerate">
+          <property name="text">
+           <string>Framerate</string>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="1">
          <widget class="QDoubleSpinBox" name="spinExposure">
           <property name="suffix">
            <string> ms</string>
           </property>
           <property name="maximum">
            <double>100000.000000000000000</double>
+          </property>
+         </widget>
+        </item>
+        <item row="3" column="0">
+         <widget class="QLabel" name="labelExposure">
+          <property name="text">
+           <string>Exposure</string>
+          </property>
+         </widget>
+        </item>
+        <item row="4" column="1">
+         <widget class="QSpinBox" name="spinLeft"/>
+        </item>
+        <item row="4" column="0">
+         <widget class="QLabel" name="labelLeft">
+          <property name="text">
+           <string>Left</string>
+          </property>
+         </widget>
+        </item>
+        <item row="5" column="1">
+         <widget class="QSpinBox" name="spinTop"/>
+        </item>
+        <item row="5" column="0">
+         <widget class="QLabel" name="labelTop">
+          <property name="text">
+           <string>Top</string>
+          </property>
+         </widget>
+        </item>
+        <item row="6" column="1">
+         <widget class="QSpinBox" name="spinWidth">
+          <property name="value">
+           <number>0</number>
+          </property>
+         </widget>
+        </item>
+        <item row="6" column="0">
+         <widget class="QLabel" name="labelWidth">
+          <property name="text">
+           <string>Width</string>
+          </property>
+         </widget>
+        </item>
+        <item row="7" column="1">
+         <widget class="QSpinBox" name="spinHeight"/>
+        </item>
+        <item row="7" column="0">
+         <widget class="QLabel" name="labelHeight">
+          <property name="text">
+           <string>Height</string>
           </property>
          </widget>
         </item>
@@ -215,13 +252,19 @@
   </layout>
  </widget>
  <tabstops>
-  <tabstop>comboBoxLanguage</tabstop>
   <tabstop>spinFramerate</tabstop>
   <tabstop>spinExposure</tabstop>
-  <tabstop>spinWidth</tabstop>
-  <tabstop>spinHeight</tabstop>
   <tabstop>spinLeft</tabstop>
   <tabstop>spinTop</tabstop>
+  <tabstop>spinWidth</tabstop>
+  <tabstop>spinHeight</tabstop>
+  <tabstop>SliderOffsetX</tabstop>
+  <tabstop>SliderWidth</tabstop>
+  <tabstop>SliderOffsetY</tabstop>
+  <tabstop>SliderHeight</tabstop>
+  <tabstop>graphicsView</tabstop>
+  <tabstop>comboBoxLanguage</tabstop>
+  <tabstop>comboBoxCamera</tabstop>
  </tabstops>
  <resources/>
  <connections>
