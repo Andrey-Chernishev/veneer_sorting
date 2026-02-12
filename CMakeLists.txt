@@ -1,3 +1,4 @@
+# IDS UI-1220SE-C-HQ
 # https://en.ids-imaging.com/ids-peak.html
 # https://en.ids-imaging.com/download-peak.html
 # https://en.ids-imaging.com/manuals/ids-peak/ids-peak-user-manual/2.19/en/program-procedure.html

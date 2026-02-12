@@ -32,21 +32,21 @@ private slots:
 
     void on_spinExposure_valueChanged(double arg1);
 
-    void on_spinWidth_valueChanged(int arg1);
+    void on_spinX1_valueChanged(int arg1);
 
-    void on_spinLeft_valueChanged(int arg1);
+    void on_spinY1_valueChanged(int arg1);
 
-    void on_SliderOffsetX_valueChanged(int arg1);
+    void on_spinX2_valueChanged(int arg1);
 
-    void on_SliderWidth_valueChanged(int arg1);
+    void on_spinY2_valueChanged(int arg1);
 
-    void on_SliderOffsetY_valueChanged(int arg1);
+    void on_sliderX1_valueChanged(int arg1);
 
-    void on_SliderHeight_valueChanged(int arg1);
+    void on_sliderY1_valueChanged(int arg1);
 
-    void on_spinHeight_valueChanged(int arg1);
+    void on_sliderX2_valueChanged(int arg1);
 
-    void on_spinTop_valueChanged(int arg1);
+    void on_sliderY2_valueChanged(int arg1);
 
 protected:
     void changeEvent(QEvent *event) override;
@@ -60,7 +60,8 @@ private:
     IniFile *ini;
     Language *lang;
     QRect m_greenRect;
-    void updateGreenRect();
+    void updateXCoords();
+    void updateYCoords();
 };
 
 #endif // SETTINGSWINDOW_H

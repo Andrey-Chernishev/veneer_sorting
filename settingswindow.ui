@@ -29,7 +29,7 @@
          <widget class="QGraphicsView" name="graphicsView"/>
         </item>
         <item row="0" column="1">
-         <widget class="QSlider" name="SliderOffsetX">
+         <widget class="QSlider" name="sliderX1">
           <property name="layoutDirection">
            <enum>Qt::LeftToRight</enum>
           </property>
@@ -39,7 +39,7 @@
          </widget>
         </item>
         <item row="1" column="0">
-         <widget class="QSlider" name="SliderOffsetY">
+         <widget class="QSlider" name="sliderY1">
           <property name="layoutDirection">
            <enum>Qt::LeftToRight</enum>
           </property>
@@ -50,23 +50,26 @@
            <bool>true</bool>
           </property>
           <property name="invertedControls">
-           <bool>false</bool>
+           <bool>true</bool>
           </property>
          </widget>
         </item>
         <item row="1" column="2">
-         <widget class="QSlider" name="SliderHeight">
+         <widget class="QSlider" name="sliderY2">
           <property name="orientation">
            <enum>Qt::Vertical</enum>
           </property>
          </widget>
         </item>
         <item row="2" column="1">
-         <widget class="QSlider" name="SliderWidth">
+         <widget class="QSlider" name="sliderX2">
           <property name="orientation">
            <enum>Qt::Horizontal</enum>
           </property>
           <property name="invertedAppearance">
+           <bool>true</bool>
+          </property>
+          <property name="invertedControls">
            <bool>true</bool>
           </property>
          </widget>
@@ -191,7 +194,7 @@
          </widget>
         </item>
         <item row="4" column="1">
-         <widget class="QSpinBox" name="spinLeft"/>
+         <widget class="QSpinBox" name="spinX1"/>
         </item>
         <item row="4" column="0">
          <widget class="QLabel" name="labelLeft">
@@ -201,7 +204,7 @@
          </widget>
         </item>
         <item row="5" column="1">
-         <widget class="QSpinBox" name="spinTop"/>
+         <widget class="QSpinBox" name="spinY1"/>
         </item>
         <item row="5" column="0">
          <widget class="QLabel" name="labelTop">
@@ -211,7 +214,7 @@
          </widget>
         </item>
         <item row="6" column="1">
-         <widget class="QSpinBox" name="spinWidth">
+         <widget class="QSpinBox" name="spinX2">
           <property name="value">
            <number>0</number>
           </property>
@@ -225,7 +228,7 @@
          </widget>
         </item>
         <item row="7" column="1">
-         <widget class="QSpinBox" name="spinHeight"/>
+         <widget class="QSpinBox" name="spinY2"/>
         </item>
         <item row="7" column="0">
          <widget class="QLabel" name="labelHeight">
@@ -254,14 +257,14 @@
  <tabstops>
   <tabstop>spinFramerate</tabstop>
   <tabstop>spinExposure</tabstop>
-  <tabstop>spinLeft</tabstop>
-  <tabstop>spinTop</tabstop>
-  <tabstop>spinWidth</tabstop>
-  <tabstop>spinHeight</tabstop>
-  <tabstop>SliderOffsetX</tabstop>
-  <tabstop>SliderWidth</tabstop>
-  <tabstop>SliderOffsetY</tabstop>
-  <tabstop>SliderHeight</tabstop>
+  <tabstop>spinX1</tabstop>
+  <tabstop>spinY1</tabstop>
+  <tabstop>spinX2</tabstop>
+  <tabstop>spinY2</tabstop>
+  <tabstop>sliderX1</tabstop>
+  <tabstop>sliderX2</tabstop>
+  <tabstop>sliderY1</tabstop>
+  <tabstop>sliderY2</tabstop>
   <tabstop>graphicsView</tabstop>
   <tabstop>comboBoxLanguage</tabstop>
   <tabstop>comboBoxCamera</tabstop>

@@ -37,14 +37,15 @@ Camera::Camera()
         qRegisterMetaType<std::shared_ptr<peak::core::Buffer>>();
     }
 
-    m_greenRectangle = std::make_shared<QGraphicsRectItem>(0,0,752,480);
-    m_greenRectangle->setPen(QPen(Qt::green, 2, Qt::SolidLine, Qt::SquareCap, Qt::MiterJoin));
+    openCamera();
+
+    m_greenRectangle = std::make_shared<QGraphicsRectItem>(m_sensor);
+
+    m_greenRectangle->setPen(QPen(Qt::green, greenLineHalfWidth*2, Qt::SolidLine, Qt::SquareCap, Qt::MiterJoin));
     m_greenRectangle->hide();
 
     m_cameraView = std::make_shared<CameraView>();
     m_cameraView->scene()->addItem(m_greenRectangle.get());
-
-    openCamera();
 
     // create worker thread that waits for new images from the camera
     m_acquisitionWorker = new AcquisitionWorker();
@@ -586,6 +587,12 @@ void Camera::enableSequencer(bool mode)
     {
         qDebug() << "[Camera::enableSequencer] EXCEPTION: " << e.what();
     }
+}
+
+void Camera::setGreenRect(QRect rect)
+{
+    int d = greenLineHalfWidth;
+    m_greenRectangle->setRect(rect.left()-d, rect.top()-d, rect.width()+d+d, rect.height()+d+d);
 }
 
 void Camera::imageReceived(QImage image, unsigned int iterator, unsigned long long timestamp, unsigned long long timestampDelta)

@@ -88,9 +88,11 @@ public:
     bool stopAcquisition();
     void enableSequencerConfiguration(bool mode);
     void enableSequencer(bool mode);
+    void setGreenRect(QRect rect);
 
     std::shared_ptr<CameraView> m_cameraView;
     std::shared_ptr<QGraphicsRectItem> m_greenRectangle = nullptr;
+    static const int greenLineHalfWidth = 2;
 
     const char *const strFrameRate = "AcquisitionFrameRate";
     const char *const strExposureTime = "ExposureTime";

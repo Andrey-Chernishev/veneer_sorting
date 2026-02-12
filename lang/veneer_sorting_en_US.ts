@@ -38,103 +38,103 @@
     <name>SettingsWindow</name>
     <message>
         <location filename="../settingswindow.ui" line="14"/>
-        <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="257"/>
+        <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="258"/>
         <source>Settings</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../settingswindow.ui" line="155"/>
-        <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="266"/>
+        <location filename="../settingswindow.ui" line="158"/>
+        <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="267"/>
         <source>Language</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../settingswindow.ui" line="142"/>
-        <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="263"/>
+        <location filename="../settingswindow.ui" line="145"/>
+        <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="264"/>
         <source>ru_RU</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../settingswindow.ui" line="122"/>
-        <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="259"/>
+        <location filename="../settingswindow.ui" line="125"/>
+        <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="260"/>
         <source>en_US</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../settingswindow.ui" line="132"/>
-        <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="261"/>
+        <location filename="../settingswindow.ui" line="135"/>
+        <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="262"/>
         <source>ja_JP</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../settingswindow.ui" line="127"/>
-        <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="260"/>
+        <location filename="../settingswindow.ui" line="130"/>
+        <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="261"/>
         <source>be_BY</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../settingswindow.ui" line="114"/>
-        <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="258"/>
+        <location filename="../settingswindow.ui" line="117"/>
+        <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="259"/>
         <source>Camera</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../settingswindow.ui" line="137"/>
-        <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="262"/>
+        <location filename="../settingswindow.ui" line="140"/>
+        <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="263"/>
         <source>pt_PT</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../settingswindow.ui" line="147"/>
-        <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="264"/>
+        <location filename="../settingswindow.ui" line="150"/>
+        <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="265"/>
         <source>zh_CN</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../settingswindow.ui" line="172"/>
-        <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="268"/>
+        <location filename="../settingswindow.ui" line="175"/>
+        <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="269"/>
         <source>Framerate</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../settingswindow.ui" line="189"/>
-        <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="270"/>
+        <location filename="../settingswindow.ui" line="192"/>
+        <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="271"/>
         <source>Exposure</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../settingswindow.ui" line="223"/>
-        <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="273"/>
+        <location filename="../settingswindow.ui" line="226"/>
+        <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="274"/>
         <source>Width</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../settingswindow.ui" line="233"/>
-        <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="274"/>
+        <location filename="../settingswindow.ui" line="236"/>
+        <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="275"/>
         <source>Height</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../settingswindow.ui" line="199"/>
-        <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="271"/>
+        <location filename="../settingswindow.ui" line="202"/>
+        <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="272"/>
         <source>Left</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../settingswindow.ui" line="209"/>
-        <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="272"/>
+        <location filename="../settingswindow.ui" line="212"/>
+        <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="273"/>
         <source>Top</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../settingswindow.ui" line="162"/>
-        <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="267"/>
+        <location filename="../settingswindow.ui" line="165"/>
+        <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="268"/>
         <source> fps</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../settingswindow.ui" line="179"/>
-        <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="269"/>
+        <location filename="../settingswindow.ui" line="182"/>
+        <location filename="../build/Desktop-Debug/veneer_sorting_autogen/include/ui_settingswindow.h" line="270"/>
         <source> ms</source>
         <translation type="unfinished"></translation>
     </message>
